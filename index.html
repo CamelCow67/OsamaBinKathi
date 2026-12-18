@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For You 🦄</title>
+<meta name="claude:search" content="A cute pastel baby-pink love letter website with floating unicorns and sparkles. After reading the letter, a button opens a full-screen page of realistic, gently swaying 3D-style sunflowers with a short note.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,wght@1,500&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd3e2;--dot:rgba(255,255,255,.55);--ink:#6b3149;--pink:#ff8fb8;--paper:#fffaf3;--rule:#f4cddb;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#4a2338;--dot:rgba(255,255,255,.07)}}
+:root[data-theme="dark"]{--bg:#4a2338;--dot:rgba(255,255,255,.07)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Caveat',cursive;background:var(--bg);background-image:radial-gradient(var(--dot) 2.2px,transparent 2.6px);background-size:28px 28px;overflow-x:hidden}
+.page{display:none;min-height:100vh;position:relative}
+.page.on{display:block;animation:fade .9s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.st{position:fixed;z-index:0;line-height:1;pointer-events:none;animation:bob 5s ease-in-out infinite;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 8px rgba(160,60,100,.3))}
+.s1{left:3%;top:5%;font-size:86px;--r:-14deg}.s2{right:4%;top:24%;font-size:44px;--r:12deg;animation-delay:-1s}
+.s3{left:4%;bottom:8%;font-size:56px;--r:-8deg;animation-delay:-2s}.s4{right:3%;bottom:4%;font-size:100px;--r:10deg;animation-delay:-3s}
+.s5{left:12%;top:52%;font-size:34px;--r:0deg;animation-delay:-4s}.s6{right:16%;top:6%;font-size:38px;--r:8deg;animation-delay:-1.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 5deg))}}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:54px 22px 90px}
+.kicker{font-family:'Fraunces',serif;font-style:italic;font-weight:500;text-align:center;letter-spacing:.14em;font-size:15px;margin:0 0 26px;color:var(--ink);opacity:.8}
+.paper{position:relative;background:var(--paper);border-radius:6px;transform:rotate(-1deg);padding:40px 28px 24px 64px;
+  box-shadow:0 1px 0 #fff inset,0 2px 3px rgba(150,60,90,.15),0 22px 40px -12px rgba(170,60,100,.4);
+  background-image:repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);background-position:0 40px;color:#5a3042}
+.paper::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:2px;background:#ffb3c8;opacity:.8}
+.tape{position:absolute;width:96px;height:28px;background:rgba(255,190,215,.75);top:-12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.t1{left:14%;transform:rotate(-6deg)}.t2{right:12%;transform:rotate(5deg);background:rgba(200,225,255,.75)}
+.paper p{font-size:25px;line-height:36px;margin:0 0 36px;opacity:0;transform:translateY(8px);animation:in .9s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.paper .sign{font-family:'Sacramento',cursive;font-size:44px;line-height:46px;color:#e8578f;text-align:right;margin:0 6px 14px 0}
+.btn{display:block;margin:44px auto 0;cursor:pointer;font:italic 500 19px 'Fraunces',serif;color:var(--ink);background:#ff9fc4;border:2px solid var(--ink);border-radius:14px;padding:14px 28px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+#p2{background:#0b1026;height:100vh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slip{position:absolute;z-index:2;left:50%;top:max(5vh,calc(env(safe-area-inset-top,0px) + 18px));width:min(84vw,400px);transform:translateX(-50%) rotate(-2deg);
+  background:#fff3dc;color:#5b3a29;padding:26px 26px 22px;text-align:center;border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.slip::before{content:"";position:absolute;left:50%;top:-13px;width:84px;height:26px;transform:translateX(-50%) rotate(3deg);background:rgba(255,180,205,.8)}
+.slip small{display:block;font-family:'Fraunces',serif;font-style:italic;font-size:13px;letter-spacing:.18em;color:#c0683a;margin-bottom:8px}
+.slip span{font-size:27px;line-height:1.25}
+.back{position:absolute;z-index:3;left:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border:0;background:none;cursor:pointer;font:italic 500 15px 'Fraunces',serif;color:#ffe9a8;text-decoration:underline;text-underline-offset:4px;padding:8px}
+</style>
+</head>
+<body>
+
+<section id="p1" class="page on">
+  <div class="st s1">🦄</div><div class="st s2">✨</div><div class="st s3">🌸</div><div class="st s4">🦄</div><div class="st s5">💗</div><div class="st s6">⭐</div>
+  <div class="wrap">
+    <p class="kicker">a letter for you</p>
+    <article class="paper">
+      <i class="tape t1"></i><i class="tape t2"></i>
+      <!-- ✏️ EDIT YOUR LETTER HERE: replace the text inside each <p>. Add or remove <p> lines freely. -->
+      <p style="animation-delay:.3s">Habe die Ehre,</p>
+      <p style="animation-delay:1s">My sweet lil cute babygiirl, just wanted to give you a small reminder of how fantastic of a person you are and how much I love you, its genuinely amazing how hard you study and manage your courses because that stuff is fr not easy and at same time you make me feel loved, that’s fr so sweet</p>
+      <p style="animation-delay:1.7s">I am really sorry for the past days, It would not happen again fr and I never want u to feel that I don’t love you because I genuinely love you tonsssssssss. Its not just me saying it but the fact that I randomly get a glance of you in my head at random times of day where you are smiling laughing or just existing is enough to vouch for me telling you that I love you.  Seeing you smile and laugh makes my heart skip a beat because you look breathtakingly adorable and you could easily just register as a “Heilpraktiker” because I feel you have that magical ability to heal people through your sweet adorable aura. </p>
+      <p style="animation-delay:2.4s">Also my favorite part of the day is when I randomly find your hair strands in totally random parts of my room, it makes me feel a part of you is with me and seeing those nicely colored strands of hair make me smile for obvious reasons. Please never feel I don’t love you or you are not loved, my way of loving may be different than you but I genuinely love you a lot, and thanks a lot for making me feel loved even tho I don’t deserve any of it. Even if you don’t love me or show me affection and would just be by my side, I would be more than happy but ig I am too lucky to have you and on top of that be loved by you. Mwah my cute lil babygirl   🫶🏻💗. 
+</p>
+      <p class="sign" style="animation-delay:3.1s; text-align:left;">
+  Mit zu zu zu zu sehr sehr viel viel Lieb,<br>
+  Deine krasser Möchtegern Hood Schwarzer,<br>
+  Mohammad - Ul- Jay- abdul- rahim ♡
+</p>
+    </article>
+    <button class="btn" id="go">Etwas Mehr, versohl bitte diese schältfläche</button>
+  </div>
+</section>
+
+<section id="p2" class="page">
+  <canvas id="cv"></canvas>
+  <div class="slip">
+    <small>JUST FOR YOU</small>
+    <!-- ✏️ EDIT YOUR SHORT NOTE HERE -->
+    <span>Didnt gift you flowers since a long time, so here are a few sunflowers for the sunshine (had to code because sunflowers aint in stores now)</span>
+  </div>
+  <button class="back" id="back">← back to the letter</button>
+</section>
+
+<script>
+
+const p1=document.getElementById('p1'),p2=document.getElementById('p2');
+document.getElementById('go').onclick=()=>{p1.classList.remove('on');p2.classList.add('on');scrollTo(0,0);startFlowers();};
+document.getElementById('back').onclick=()=>{p2.classList.remove('on');p1.classList.add('on');stopFlowers();};
+
+// ---------- sunflowers ----------
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W,H,dpr,flowers=[],raf=null,px=.5,py=.5,sprite;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+
+function makeSprite(S){
+  const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=S/2;
+  g.translate(m,m);
+  for(let layer=0;layer<2;layer++){
+    const n=layer?24:28,r0=S*.12;
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2+layer*Math.PI/n+(rnd()-.5)*.08;
+      const len=S*(layer?.4:.47)*(.93+rnd()*.12),w=len*(.26+rnd()*.05);
+      g.save();g.rotate(a);
+      const gr=g.createLinearGradient(r0,0,len,0);
+      if(layer){gr.addColorStop(0,'#d98900');gr.addColorStop(.4,'#ee9d00');gr.addColorStop(1,'#ffc928');}
+      else{gr.addColorStop(0,'#e69600');gr.addColorStop(.35,'#f7b500');gr.addColorStop(1,'#ffe04d');}
+      g.beginPath();g.moveTo(r0,0);
+      g.bezierCurveTo(r0+len*.2,-w,len*.7,-w*.85,len,(rnd()-.5)*w*.3);
+      g.bezierCurveTo(len*.7,w*.85,r0+len*.2,w,r0,0);
+      g.fillStyle=gr;g.fill();
+      g.strokeStyle='rgba(140,70,0,.28)';g.lineWidth=S*.003;
+      for(let k=-1;k<=1;k++){g.beginPath();g.moveTo(r0+len*.05,0);g.quadraticCurveTo(len*.5,k*w*.35,len*.92,k*w*.12);g.stroke();}
+      g.restore();
+    }
+  }
+  const R=S*.19;
+  let rg=g.createRadialGradient(0,0,R*.1,0,0,R*1.15);
+  rg.addColorStop(0,'#7a4a1f');rg.addColorStop(.7,'#3d2210');rg.addColorStop(1,'#2a1608');
+  g.beginPath();g.arc(0,0,R*1.08,0,7);g.fillStyle=rg;g.fill();
+  const N=520;
+  for(let k=0;k<N;k++){
+    const r=R*Math.sqrt(k/N),t=k*2.39996323,x=Math.cos(t)*r,y=Math.sin(t)*r,d=S*(.0035+.0075*r/R);
+    const light=((k%2)?'#a8743a':'#2c180a');
+    g.beginPath();g.arc(x,y,d,0,7);g.fillStyle=light;g.fill();
+    g.beginPath();g.arc(x-d*.3,y-d*.3,d*.35,0,7);g.fillStyle='rgba(255,220,150,.35)';g.fill();
+  }
+  const ring=g.createRadialGradient(0,0,R*.75,0,0,R*1.1);
+  ring.addColorStop(0,'rgba(0,0,0,0)');ring.addColorStop(1,'rgba(20,8,0,.55)');
+  g.beginPath();g.arc(0,0,R*1.1,0,7);g.fillStyle=ring;g.fill();
+  const hl=g.createRadialGradient(-R*.4,-R*.4,0,-R*.4,-R*.4,R);
+  hl.addColorStop(0,'rgba(255,230,170,.25)');hl.addColorStop(1,'rgba(255,230,170,0)');
+  g.beginPath();g.arc(0,0,R,0,7);g.fillStyle=hl;g.fill();
+  return c;
+}
+
+function build(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;
+  seed=7;sprite=makeSprite(360);flowers=[];
+  const rows=[{y:.34,s:.24,haze:.42},{y:.5,s:.31,haze:.22},{y:.68,s:.4,haze:0}];
+  rows.forEach((r,ri)=>{
+    const size=Math.max(110,H*r.s),n=Math.ceil(W/(size*.92))+1,step=W/(n-1);
+    for(let i=0;i<n;i++){
+      flowers.push({row:ri,size:size*(.88+rnd()*.24),x:i*step+(rnd()-.5)*step*.35,y:H*r.y+(rnd()-.5)*H*.05,
+        base:H+60,ph:rnd()*6.28,sp:.5+rnd()*.5,lean:(rnd()-.5)*.25,leaf:rnd()>.5?1:-1,haze:r.haze});
+    }
+  });
+  flowers.sort((a,b)=>a.row-b.row);
+}
+
+function bez(p0,p1,p2,t){const u=1-t;return[u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1]];}
+
+function leaf(x,y,ang,L){
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+  const g=ctx.createLinearGradient(0,0,L,0);g.addColorStop(0,'#2f6b1f');g.addColorStop(1,'#5fa83a');
+  ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(L*.3,-L*.38,L*.8,-L*.3,L,0);ctx.bezierCurveTo(L*.8,L*.3,L*.3,L*.38,0,0);
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(20,60,10,.45)';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(L*.92,0);ctx.stroke();ctx.restore();
+}
+
+function frame(ms){
+  const t=ms/1000;
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#070b1e');sky.addColorStop(.5,'#16224a');sky.addColorStop(1,'#3a2c3a');
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  const sun=ctx.createRadialGradient(W*.8,H*.1,0,W*.8,H*.1,H*.7);sun.addColorStop(0,'rgba(255,214,120,.28)');sun.addColorStop(1,'rgba(255,214,120,0)');
+  ctx.fillStyle=sun;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<60;i++){ctx.fillStyle='rgba(255,255,255,'+(.25+.5*Math.abs(Math.sin(t*.8+i*7)))+')';ctx.fillRect((i*211)%W,(i*127)%(H*.45),1.6,1.6);}
+  let lastRow=-1;
+  for(const f of flowers){
+    if(f.row!==lastRow){
+      if(lastRow>=0&&flowers.find(q=>q.row===lastRow).haze){ctx.fillStyle='rgba(8,12,34,'+flowers.find(q=>q.row===lastRow).haze+')';ctx.fillRect(0,0,W,H);}
+      lastRow=f.row;
+    }
+    const depth=(f.row+1)/3,par=(px-.5)*30*depth;
+    const sway=Math.sin(t*f.sp+f.ph)*.5+Math.sin(t*f.sp*2.3+f.ph)*.15;
+    const hx=f.x+par+sway*f.size*.12+f.lean*f.size*.4,hy=f.y+Math.sin(t*f.sp*1.3+f.ph)*3;
+    const bx=f.x+par*.3,by=f.base,cx=bx+(hx-bx)*.1+f.lean*f.size*.6,cy=(by+hy)*.55;
+    // stem
+    const sg=ctx.createLinearGradient(0,hy,0,by);sg.addColorStop(0,'#6fb339');sg.addColorStop(1,'#2f6a1c');
+    ctx.strokeStyle=sg;ctx.lineCap='round';ctx.lineWidth=f.size*.055;
+    ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(cx,cy,hx,hy);ctx.stroke();
+    ctx.strokeStyle='rgba(190,240,140,.35)';ctx.lineWidth=f.size*.015;
+    ctx.beginPath();ctx.moveTo(bx-f.size*.012,by);ctx.quadraticCurveTo(cx-f.size*.012,cy,hx-f.size*.012,hy);ctx.stroke();
+    // leaves
+    [[.42,1],[.68,-1]].forEach(([u,s])=>{
+      const [lx,ly]=bez([bx,by],[cx,cy],[hx,hy],u);
+      const dir=s*f.leaf;
+      leaf(lx,ly,dir>0?-.35+Math.sin(t*f.sp+f.ph)*.05:Math.PI+.35-Math.sin(t*f.sp+f.ph)*.05,f.size*.42);
+    });
+    // head, tilts toward pointer with foreshortening
+    const toward=(px-.5)*.5,squash=.86+.1*(1-Math.abs(py-.4))+Math.sin(t*f.sp+f.ph)*.03;
+    ctx.save();ctx.translate(hx,hy);
+    ctx.rotate(sway*.18+f.lean*.6+toward*.15);
+    ctx.scale(1-Math.abs(toward)*.12,squash);
+    ctx.shadowColor='rgba(255,185,40,.45)';ctx.shadowBlur=f.size*.14;ctx.shadowOffsetY=0;
+    ctx.drawImage(sprite,-f.size/2,-f.size/2,f.size,f.size);
+    ctx.restore();
+  }
+  // drifting pollen
+  ctx.shadowBlur=0;
+  for(let i=0;i<36;i++){
+    const x=((i*173+t*(8+i%5*3))%(W+40))-20,y=H-((i*97+t*(14+i%4*6))%(H+40))+20;
+    ctx.fillStyle='rgba(255,236,150,'+(.35+.55*Math.abs(Math.sin(t+i)))+')';
+    ctx.beginPath();ctx.arc(x,y,1.5+i%3,0,7);ctx.fill();
+  }
+  raf=requestAnimationFrame(frame);
+}
+function startFlowers(){build();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
+function stopFlowers(){cancelAnimationFrame(raf);raf=null;}
+addEventListener('resize',()=>{if(raf)build();});
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth;py=e.clientY/innerHeight;});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){px=Math.max(0,Math.min(1,.5+e.gamma/60));}});
+</script>
+</body>
+</html>
